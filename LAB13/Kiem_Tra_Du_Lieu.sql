@@ -1,8 +1,6 @@
-USE LAB3_MaHoaKhoaCongKhai;
+USE LAB4_DHSocket;
 GO
-SELECT TOP (30) Id, Algorithm, Operation, InputLength, Success, CreatedAt
-FROM dbo.History ORDER BY Id DESC;
+SELECT TOP (20) id, event_time, actor, action_name, result_status FROM dbo.EventHistory ORDER BY id DESC;
 GO
-SELECT Algorithm, Operation, COUNT(*) AS SoLan
-FROM dbo.History GROUP BY Algorithm, Operation ORDER BY Algorithm, Operation;
+SELECT COUNT_BIG(*) AS TotalEvents FROM dbo.EventHistory;
 GO

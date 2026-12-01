@@ -1,27 +1,24 @@
+﻿-- Chỉ lưu sự kiện thao tác, KHÔNG lưu plaintext, private key hay shared secret.
 USE master;
 GO
-IF DB_ID(N'LAB3_MaHoaKhoaCongKhai') IS NULL
+IF DB_ID(N'LAB4_DHSocket') IS NULL
 BEGIN
-    CREATE DATABASE LAB3_MaHoaKhoaCongKhai;
+    CREATE DATABASE LAB4_DHSocket;
 END;
 GO
-USE LAB3_MaHoaKhoaCongKhai;
+USE LAB4_DHSocket;
 GO
-IF OBJECT_ID(N'dbo.History', N'U') IS NULL
+IF OBJECT_ID(N'dbo.EventHistory', N'U') IS NULL
 BEGIN
-    CREATE TABLE dbo.History (
-        Id BIGINT IDENTITY(1,1) NOT NULL PRIMARY KEY,
-        Algorithm NVARCHAR(30) NOT NULL,
-        Operation NVARCHAR(12) NOT NULL,
-        InputLength INT NOT NULL,
-        Success BIT NOT NULL,
-        CreatedAt DATETIME2(0) NOT NULL
-            CONSTRAINT DF_Lab3_History_CreatedAt DEFAULT SYSDATETIME(),
-        CONSTRAINT CK_Lab3_InputLength CHECK (InputLength >= 0),
-        CONSTRAINT CK_Lab3_Operation CHECK (Operation IN (N'ENCRYPT', N'DECRYPT', N'SIGN', N'VERIFY'))
+    CREATE TABLE dbo.EventHistory (
+        id BIGINT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+        event_time DATETIME2(0) NOT NULL DEFAULT SYSDATETIME(),
+        actor NVARCHAR(80) NOT NULL,
+        action_name NVARCHAR(100) NOT NULL,
+        result_status NVARCHAR(50) NOT NULL
     );
 END;
 GO
-SELECT DB_NAME() AS DatabaseName;
-SELECT TOP (10) * FROM dbo.History ORDER BY Id DESC;
+SELECT DB_NAME() AS CurrentDatabase;
+SELECT name FROM sys.tables WHERE name = N'EventHistory';
 GO
