@@ -1,24 +1,33 @@
-﻿-- Chỉ lưu sự kiện thao tác, KHÔNG lưu plaintext, private key hay shared secret.
 USE master;
 GO
-IF DB_ID(N'LAB4_DHSocket') IS NULL
-BEGIN
-    CREATE DATABASE LAB4_DHSocket;
-END;
+IF DB_ID(N'LAB5_HamBam') IS NULL CREATE DATABASE LAB5_HamBam;
 GO
-USE LAB4_DHSocket;
+USE LAB5_HamBam;
 GO
-IF OBJECT_ID(N'dbo.EventHistory', N'U') IS NULL
-BEGIN
-    CREATE TABLE dbo.EventHistory (
-        id BIGINT IDENTITY(1,1) NOT NULL PRIMARY KEY,
-        event_time DATETIME2(0) NOT NULL DEFAULT SYSDATETIME(),
-        actor NVARCHAR(80) NOT NULL,
-        action_name NVARCHAR(100) NOT NULL,
-        result_status NVARCHAR(50) NOT NULL
-    );
-END;
+IF OBJECT_ID(N'dbo.HashHistory', N'U') IS NULL
+CREATE TABLE dbo.HashHistory (
+    Id BIGINT IDENTITY(1,1) PRIMARY KEY,
+    Algorithm VARCHAR(16) NOT NULL,
+    InputType VARCHAR(10) NOT NULL,
+    FileName NVARCHAR(260) NULL,
+    HashValue CHAR(128) NOT NULL,
+    CreatedAt DATETIME2(0) NOT NULL CONSTRAINT DF_HashHistory_CreatedAt DEFAULT SYSDATETIME()
+);
 GO
-SELECT DB_NAME() AS CurrentDatabase;
-SELECT name FROM sys.tables WHERE name = N'EventHistory';
+IF OBJECT_ID(N'dbo.PasswordUsers', N'U') IS NULL
+CREATE TABLE dbo.PasswordUsers (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Username NVARCHAR(100) NOT NULL UNIQUE,
+    PasswordHash VARCHAR(100) NOT NULL,
+    CreatedAt DATETIME2(0) NOT NULL CONSTRAINT DF_PasswordUsers_CreatedAt DEFAULT SYSDATETIME()
+);
+GO
+IF OBJECT_ID(N'dbo.CertificateHistory', N'U') IS NULL
+CREATE TABLE dbo.CertificateHistory (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    SubjectDN NVARCHAR(500) NOT NULL,
+    SerialHex VARCHAR(64) NOT NULL,
+    Sha256Fingerprint CHAR(64) NOT NULL,
+    CreatedAt DATETIME2(0) NOT NULL CONSTRAINT DF_CertificateHistory_CreatedAt DEFAULT SYSDATETIME()
+);
 GO
